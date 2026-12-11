@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>AntiVeille — Garder un ordinateur éveillé</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AntiVeille : application gratuite pour Windows, macOS et Linux qui empêche la mise en veille. Minuteur, mode serveur, mouvements réglables et blocs.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">AntiVeille</a>
+  <nav>
+    <a href="#projet">Projet</a>
+    <a href="#interface">Interface</a>
+    <a href="#essai">Essai</a>
+    <a href="#telecharger">Télécharger</a>
+    <a href="#technique">Technique</a>
+  </nav>
+  <div class="tools">
+    <button id="theme" type="button" aria-label="Changer de thème">Thème</button>
+    <a href="https://github.com/oj-gaudens/AntiVeille">Code</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <p class="label">Utilitaire multiplateforme / Projet personnel</p>
+  <h1>Un ordinateur qui ne s'endort pas quand on ne le veut pas.</h1>
+  <p class="lead">AntiVeille tourne en arrière-plan et empêche la mise en veille, pendant une durée précise ou sans limite. Elle fonctionne sur Windows, macOS et Linux, sans aucune dépendance à installer.</p>
+  <div class="actions">
+    <a class="btn" id="cta" href="#telecharger">Télécharger</a>
+    <a class="textlink" href="#interface">Voir l'interface</a>
+  </div>
+  <dl class="facts">
+    <div><dt>Systèmes</dt><dd>Windows, macOS, Linux</dd></div>
+    <div><dt>Langage</dt><dd>Python 3, tkinter</dd></div>
+    <div><dt>Dépendances</dt><dd>Aucune</dd></div>
+    <div><dt>Prix</dt><dd>Gratuit</dd></div>
+  </dl>
+</section>
+
+<section id="projet" class="sec">
+  <div class="sec-head"><span class="num">01</span><h2>Le projet</h2></div>
+  <div class="cols">
+    <article>
+      <h3>Le point de départ</h3>
+      <p>AntiVeille a commencé comme trois petits scripts, un par système. On tapait une durée, par exemple 1h24min, et l'ordinateur restait éveillé jusqu'à la fin. Pratique, mais limité : pas d'interface, pas de réglages, et il fallait garder une fenêtre de terminal ouverte.</p>
+    </article>
+    <article>
+      <h3>La démarche</h3>
+      <p>Le projet est devenu une vraie application : une fenêtre avec des onglets, qui continue de tourner quand on change de fenêtre. Le petit mouvement de souris est maintenant réglable, et un éditeur par blocs permet de composer ses propres actions.</p>
+    </article>
+    <article>
+      <h3>Le résultat</h3>
+      <p>Un seul fichier Python d'environ 680 lignes, qui reconnaît le système et utilise ses mécanismes natifs pour bloquer la veille. Trois archives prêtes à l'emploi, une par système, avec leur lanceur.</p>
+    </article>
+  </div>
+</section>
+
+<section id="interface" class="sec">
+  <div class="sec-head"><span class="num">02</span><h2>L'interface</h2></div>
+  <p class="intro">Quatre onglets. Clique sur chacun pour voir à quoi il ressemble.</p>
+
+  <div class="viewer">
+    <div class="viewer-tabs" role="tablist">
+      <button role="tab" class="on" data-tab="minuteur">Minuteur</button>
+      <button role="tab" data-tab="serveur">Mode serveur</button>
+      <button role="tab" data-tab="parametres">Paramètres</button>
+      <button role="tab" data-tab="blocs">Blocs</button>
+    </div>
+
+    <div class="win">
+      <div class="win-bar">AntiVeille</div>
+
+      <div class="panel on" data-panel="minuteur">
+        <div class="status">Minuteur en cours, PC éveillé</div>
+        <div class="field">1h24min</div>
+        <div class="bigtime">1:07:42</div>
+        <div class="progress"><i style="width:19%"></i></div>
+      </div>
+
+      <div class="panel" data-panel="serveur">
+        <div class="status">Mode serveur actif, jamais de veille</div>
+        <div class="bigtime">En marche depuis 3:12:08</div>
+        <div class="fake-btn">Arrêter le mode serveur</div>
+      </div>
+
+      <div class="panel" data-panel="parametres">
+        <table class="params">
+          <tr><td>Distance du déplacement (pixels)</td><td>1</td></tr>
+          <tr><td>Durée d'un déplacement (s)</td><td>0.05</td></tr>
+          <tr><td>Nombre de mouvements</td><td>1</td></tr>
+          <tr><td>Intervalle minimum (s)</td><td>20</td></tr>
+          <tr><td>Intervalle maximum (s)</td><td>30</td></tr>
+          <tr><td>Direction</td><td>Aléatoire</td></tr>
+        </table>
+      </div>
+
+      <div class="panel" data-panel="blocs">
+        <div class="stack">
+          <div class="blk ctl">Répéter indéfiniment</div>
+          <div class="blk mot in1">Mouvement anti-veille</div>
+          <div class="blk wait in1">Attendre entre 20 et 30 s</div>
+          <div class="blk mot in1">Bouger la souris de X=10 Y=0 px en 0.3 s</div>
+          <div class="blk key in1">Appuyer sur la touche F15</div>
+          <div class="blk ctl">Fin</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="caption" id="caption">Tape une durée, lance le minuteur. À la fin, la veille est de nouveau autorisée.</p>
+  </div>
+</section>
+
+<section id="essai" class="sec">
+  <div class="sec-head"><span class="num">03</span><h2>Essayer le minuteur</h2></div>
+  <p class="intro">Le champ de durée accepte plusieurs écritures. Cet essai utilise la même logique que l'application.</p>
+  <div class="demo">
+    <label for="dur">Durée</label>
+    <input id="dur" type="text" value="1h24min" autocomplete="off" spellcheck="false">
+    <dl class="out">
+      <div><dt>Secondes</dt><dd id="o-sec">5040</dd></div>
+      <div><dt>Affichage</dt><dd id="o-fmt">1:24:00</dd></div>
+      <div><dt>Fin prévue</dt><dd id="o-end">--:--</dd></div>
+    </dl>
+    <p class="hint">Exemples : 1h24min, 45min, 1:30, 90 (un nombre seul vaut des minutes), 30s.</p>
+  </div>
+</section>
+
+<section id="telecharger" class="sec">
+  <div class="sec-head"><span class="num">04</span><h2>Télécharger</h2></div>
+  <p class="intro">Une archive par système. Dézippe le dossier puis lance le fichier indiqué. Python 3 doit être installé.</p>
+  <table class="dl">
+    <thead><tr><th>Système</th><th>Version</th><th>Lancement</th><th>Taille</th><th></th></tr></thead>
+    <tbody>
+      <tr id="r-windows"><td>Windows</td><td>10 et 11</td><td><code>Lancer_AntiVeille.bat</code></td><td>9 Ko</td><td><a href="downloads/AntiVeille-Windows.zip" download>Télécharger</a></td></tr>
+      <tr id="r-mac"><td>macOS</td><td>Intel et Apple Silicon</td><td><code>AntiVeille.command</code></td><td>9 Ko</td><td><a href="downloads/AntiVeille-macOS.zip" download>Télécharger</a></td></tr>
+      <tr id="r-linux"><td>Linux</td><td>Ubuntu, Debian, Fedora</td><td><code>./antiveille.sh</code></td><td>9 Ko</td><td><a href="downloads/AntiVeille-Linux.zip" download>Télécharger</a></td></tr>
+    </tbody>
+  </table>
+  <p class="note" id="detected"></p>
+</section>
+
+<section id="technique" class="sec">
+  <div class="sec-head"><span class="num">05</span><h2>Sous le capot</h2></div>
+  <p class="intro">Le même code s'adapte au système. Chaque plateforme utilise son propre mécanisme pour empêcher la veille.</p>
+  <table class="spec">
+    <thead><tr><th>Système</th><th>Blocage de la veille</th><th>Souris et clavier</th><th>À savoir</th></tr></thead>
+    <tbody>
+      <tr><td>Windows</td><td>SetThreadExecutionState</td><td>API Win32 (user32)</td><td>Rien de plus à autoriser</td></tr>
+      <tr><td>macOS</td><td>Commande caffeinate</td><td>CoreGraphics, osascript</td><td>Autorisation Accessibilité pour les clics et touches</td></tr>
+      <tr><td>Linux</td><td>systemd-inhibit, gnome-session-inhibit</td><td>Xlib et XTest</td><td>Souris simulée impossible sous Wayland</td></tr>
+    </tbody>
+  </table>
+  <div class="cols tight">
+    <article>
+      <h3>Un thread de travail</h3>
+      <p>Le minuteur, le mode serveur et les blocs s'exécutent dans un thread séparé, arrêté proprement par un événement. L'interface reste fluide.</p>
+    </article>
+    <article>
+      <h3>Réglages en direct</h3>
+      <p>Les paramètres sont lus à chaque cycle : modifier la distance ou l'intervalle s'applique immédiatement, sans relancer.</p>
+    </article>
+    <article>
+      <h3>Blocs interprétés</h3>
+      <p>Le script en blocs est transformé en arbre (répéter, fin) puis exécuté récursivement. Il est sauvegardé automatiquement.</p>
+    </article>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-head"><span class="num">06</span><h2>Évolution</h2></div>
+  <ol class="timeline">
+    <li><b>Scripts</b><span>Un script par système, avec une durée à taper.</span></li>
+    <li><b>Application</b><span>Interface à onglets, mode serveur, tâche en arrière-plan.</span></li>
+    <li><b>Réglages et blocs</b><span>Mouvement paramétrable et éditeur de blocs.</span></li>
+    <li><b>Multiplateforme</b><span>Une version pour chaque système, avec archives et page de présentation.</span></li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <span>AntiVeille</span>
+  <a href="https://github.com/oj-gaudens/AntiVeille">Code source sur GitHub</a>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
